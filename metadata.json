@@ -1,0 +1,6 @@
+{
+  "name": "Silent Letters",
+  "description": "A botanical poetry, Hindi shayari, and unspoken letters sanctuary spanning seven emotional worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

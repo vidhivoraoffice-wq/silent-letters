@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silent Letters — World Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-surface': '#FCF9EF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F7F4E9',
+            'light-surface-container': '#F1EEE4',
+            'light-surface-container-high': '#EBE8DE',
+            'light-on-surface': '#1C1C16',
+            'light-on-surface-variant': '#424843',
+            'light-primary': '#183828',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#2F4F3E',
+            'light-on-primary-container': '#9CC0AA',
+            'light-secondary': '#97472E',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FE997A',
+            'light-outline-variant': '#C1C8C2',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Infant"', 'sans-serif'],
+            'headline': ['"Cormorant Infant"', 'sans-serif'],
+            'title': ['"Cormorant Infant"', 'sans-serif'],
+            'body': ['"PT Sans"', 'sans-serif'],
+            'label': ['"PT Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+            'letter-unfold': '420ms',
+            'world-transition': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'letter-unfold': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'world-transition': 'cubic-bezier(0.25, 0.8, 0.25, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-hindi { font-family: "Noto Serif Devanagari", "Cormorant Infant", serif; }
+    dialog::backdrop {
+      background: rgba(28, 28, 22, 0.55);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- EDITORIAL TOP MASTHEAD -->
+    <header class="w-full border-b border-light-outline-variant/60 bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <a href="../silent-letters-universe-herbarium/SilentLettersUniverseHerbarium.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full px-gutter-xs py-1">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mark_email_unread</span>
+          <span class="font-headline text-title-lg tracking-wide text-light-on-surface" data-design-text-token="title-lg">Silent Letters</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg text-light-on-surface">
+          <a href="../emotional-worlds/EmotionalWorlds.html" class="font-label text-label-lg hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Emotional Worlds</a>
+          <a href="../letters-shayari/LettersShayari.html" class="font-label text-label-lg hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Letters &amp; Shayari</a>
+          <a href="../unspoken-mailbox/UnspokenMailbox.html" class="font-label text-label-lg hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Mailbox</a>
+        </nav>
+
+        <button id="hero-surprise-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md md:px-gutter-lg py-2 rounded-full bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Surprise Shayari</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORLD CHAPTER ARCHWAY HERO -->
+    <section class="w-full max-w-5xl mx-auto px-gutter-md md:px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-full flex items-center justify-between gap-gutter-sm">
+        <a href="../emotional-worlds/EmotionalWorlds.html" class="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">All Emotional Worlds</span>
+        </a>
+        <span id="chapter-badge" class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">CHAPTER 01 · LOVE &amp; ROMANCE</span>
+      </div>
+
+      <div class="relative w-full max-w-lg h-64 md:h-80 rounded-t-full rounded-b-xl overflow-hidden border border-light-outline-variant shadow-md mt-gutter-sm">
+        <img id="chapter-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBWPjNn_S_FdcrptutJCGWBmu4UePG_AiEvDyUyNvsBPKWJGbrccBkoglirJpsT6Jkp5IYmktP2WvMg0zZ1_7U7XC96N4fwcanv6IW_QMiHXbJy-uuLOzWwaoFX3euCw_Md3W9ga1TIrQ8tHAjTskCNxkEkLU7Tr_xzFbgarJGbW15MWhx5oxlczmdA65crpVphswHXuw725-kgVVdFheb_Dq0VcAsawZwteUDWs5EmBXaH854m0igmKss" alt="Blush Garden" class="w-full h-full object-cover" data-stitch-original-src="96c9b0c3444cdcb4===../../images/world_blush_garden.jpg">
+      </div>
+
+      <h1 id="chapter-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Blush Garden</h1>
+      <p id="chapter-desc" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">A world dedicated to love, affection, romantic feelings, innocent connections, and quiet devotion.</p>
+
+      <!-- Chapter Switcher Pills -->
+      <div id="chapter-pills" class="flex flex-wrap items-center justify-center gap-gutter-xs pt-gutter-sm">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- CHAPTER WRITINGS LIST -->
+    <main class="flex-1 w-full bg-light-surface-container-low border-t border-light-outline-variant/60 py-section">
+      <div class="w-full max-w-4xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="flex items-center justify-between mb-gutter-lg">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Letters in this chapter</h2>
+          <span id="chapter-count" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">3 LETTERS &amp; SHAYARIS</span>
+        </div>
+
+        <div id="chapter-writings" class="flex flex-col gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full border-t border-light-outline-variant/60 bg-light-surface-container-lowest py-gutter-xl">
+      <div class="w-full max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mark_email_unread</span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Silent Letters</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-center sm:text-right" data-design-text-token="body-sm">
+          Where emotions become stories, memories become letters, and silence finds its voice.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- UNSEALED LETTER MODAL -->
+  <dialog id="letter-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-letter-title" aria-describedby="modal-letter-meta modal-letter-body" class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-xl m-auto">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <p id="modal-letter-meta" class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">BLUSH GARDEN · HINDI SHAYARI</p>
+        <h2 id="modal-letter-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Unspoken Devotion</h2>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="Close letter" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="modal-letter-body" class="mb-gutter-xl flex flex-col gap-gutter-md bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant/60">
+      <p id="modal-verse-primary" class="font-hindi text-title-lg text-light-on-surface leading-relaxed whitespace-pre-line" data-design-text-token="title-lg"></p>
+      <p id="modal-verse-secondary" class="font-body text-body-md text-light-on-surface-variant italic whitespace-pre-line" data-design-text-token="body-md"></p>
+      <p id="modal-reflection" class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant/50 text-pretty" data-design-text-token="body-sm"></p>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant/50">
+      <span id="modal-postmark" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SEALED WITH CARE</span>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="modal-fold-btn" type="button" class="px-gutter-lg py-2.5 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Fold back</span>
+        </button>
+        <button id="modal-another-btn" type="button" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Draw another</span>
+        </button>
+      </div>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="96c9b0c3444cdcb4===../../images/world_blush_garden.jpg|||c53081b9099fb108===../../images/world_sunshine_corner.jpg|||2a68e034583a0713===../../images/world_broken_room.jpg|||256717e95c1e272b===../../images/world_memory_lane.jpg|||7d2fece631b73013===../../images/world_midnight_thoughts.jpg|||b1acfa4d32f9b6c6===../../images/world_healing_garden.jpg|||762c5727b08bf49b===../../images/world_brave_hearts.jpg">
+    const WORLDS = [
+      {
+        id: 'blush-garden', chapter: '01', name: 'Blush Garden', emotion: 'Love & Romance', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBWPjNn_S_FdcrptutJCGWBmu4UePG_AiEvDyUyNvsBPKWJGbrccBkoglirJpsT6Jkp5IYmktP2WvMg0zZ1_7U7XC96N4fwcanv6IW_QMiHXbJy-uuLOzWwaoFX3euCw_Md3W9ga1TIrQ8tHAjTskCNxkEkLU7Tr_xzFbgarJGbW15MWhx5oxlczmdA65crpVphswHXuw725-kgVVdFheb_Dq0VcAsawZwteUDWs5EmBXaH854m0igmKss',
+        description: 'A world dedicated to love, affection, romantic feelings, innocent connections, and quiet devotion.',
+        writings: [
+          {
+            id: 'bg-1', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Khamosh Mohabbat', postmark: 'LETTER NO. 04 · BLUSH GARDEN',
+            excerpt: 'लफ़्ज़ों की ज़रूरत ही क्या है जब निगाहें सब कुछ कह जाती हैं...',
+            primaryText: 'लफ़्ज़ों की ज़रूरत ही क्या है,\nजब निगाहें सब कुछ कह जाती हैं,\nतुम्हारा नाम सुनते ही,\nमेरी धड़कनें मुस्कुरा जाती हैं।',
+            secondaryText: 'Lafzon ki zaroorat hi kya hai, jab nigaahein sab kuch keh jaati hain; tumhara naam sunte hi, meri dhadkanein muskura jaati hain.',
+            reflection: 'Written for the kind of affection that lives in small glances and unspoken warmth.'
+          },
+          {
+            id: 'bg-2', type: 'english', typeLabel: 'English Poetry', title: 'The Quietest Bloom', postmark: 'LETTER NO. 09 · BLUSH GARDEN',
+            excerpt: 'You arrived like spring after a winter I had stopped counting...',
+            primaryText: 'You arrived like spring after a winter I had stopped counting,\nnot with thunder, not with grand declarations,\nbut like morning light slipping through lace curtains—\ngentle enough to trust, warm enough to stay.',
+            secondaryText: '',
+            reflection: 'Some love stories do not knock loudly; they simply make the room feel softer.'
+          },
+          {
+            id: 'bg-3', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Chaand Aur Tum', postmark: 'LETTER NO. 12 · BLUSH GARDEN',
+            excerpt: 'चाँद को भी आज रश्क होने लगा है तुम्हारी सादगी पर...',
+            primaryText: 'चाँद को भी आज रश्क होने लगा है तुम्हारी सादगी पर,\nहमने तो बस तुम्हें सोचा और रात महक उठी।',
+            secondaryText: 'Chaand ko bhi aaj rashq hone laga hai tumhari saadgi par; humne toh bas tumhein socha aur raat mehak uthi.',
+            reflection: 'A short note folded inside a blush envelope.'
+          }
+        ]
+      },
+      {
+        id: 'sunshine-corner', chapter: '02', name: 'Sunshine Corner', emotion: 'Friendship & Happiness', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDrz7fU_9vR51CceQnnxM98v3DiYgxTTgJXFre26JQywkmL2E_ZJzyLy5z5qSOJkvcCiFwu2MTjD-iqDr2lVi7dKbG3WK3pEkXIM4cVqtndlZgOZQbaVFf4fKhvhzfbZX4ozsIos9xhndykKvBrEXhVVTWD5WM92SOY_Fc-yKHhCJWsRhjAMf7WPy-82PPWYBLqsaC1NkHEMmn0N-xsGxY4toIJ6OEOyHS2SaGT0ldLmD0ZqoC30suX2o9jam1n',
+        description: 'A cheerful space celebrating friendship, unhurried laughter, golden afternoons, and meaningful bonds.',
+        writings: [
+          {
+            id: 'sc-1', type: 'english', typeLabel: 'English Poetry', title: 'Tea at Four O’Clock', postmark: 'LETTER NO. 02 · SUNSHINE CORNER',
+            excerpt: 'Thank you for being the place where I never have to explain myself...',
+            primaryText: 'Thank you for being the place where I never have to edit my sentences,\nwhere silence is never heavy,\nand even ordinary Tuesdays turn into stories we will retell for years.',
+            secondaryText: '',
+            reflection: 'Dedicated to the friends who feel like sunlight on a tired day.'
+          },
+          {
+            id: 'sc-2', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Yaari Ki Dhoop', postmark: 'LETTER NO. 07 · SUNSHINE CORNER',
+            excerpt: 'मुश्किलों की बारिश में भी हम मुस्कुरा लेते हैं, जब साथ...',
+            primaryText: 'मुश्किलों की बारिश में भी हम मुस्कुरा लेते हैं,\nजब साथ तुम्हारी दोस्ती की हल्की सी धूप होती है।',
+            secondaryText: 'Mushkilon ki baarish mein bhi hum muskura lete hain, jab saath tumhari dosti ki halki si dhoop hoti hai.',
+            reflection: 'True friendship turns heavy rain into a gentle afternoon.'
+          }
+        ]
+      },
+      {
+        id: 'broken-room', chapter: '03', name: 'Broken Room', emotion: 'Heartbreak & Pain', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCkQYqExnNMnwsfM0b0ZvGRWjtBGJzp6sLRH1PbhflIEO_95iS8Shwn1PO1VBqt2uu3jjc5yrxlPRmYEI5E5FX6qb4iT6BNU1VM3-KiY2RRhC4rVafoUFP1nV5aWtflhNPSdrAkhvT0ooEFP7qYZJpsFG-XR93_vkxBsSZttFfn504Y8FfI-b95LtJ-owJmfbfcPPe1cgKfVgnug1f0uDBxlEnsu5w55kL9Vt5EaObcfURHedT__cNm6Dk',
+        description: 'A quiet room for unspoken goodbyes, shattered expectations, emotional ache, and honest grief.',
+        writings: [
+          {
+            id: 'br-1', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Adhoori Chिट्ठी', postmark: 'LETTER NO. 18 · BROKEN ROOM',
+            excerpt: 'कुछ रिश्ते टूटते नहीं, बस धीरे-धीरे ख़ामोश हो जाते हैं...',
+            primaryText: 'कुछ रिश्ते एक पल में नहीं टूटते,\nबस धीरे-धीरे बातों का सिलसिला कम होता है,\nऔर एक दिन हम अजनबी बनकर\nएक ही शहर में सांस लेते रहते हैं।',
+            secondaryText: 'Kuch rishte ek pal mein nahi toot-te, bas dheere-dheere baaton ka silsila kam hota hai; aur ek din hum ajnabi bankar ek hi shehar mein saans lete rehte hain.',
+            reflection: 'For the goodbyes that happened without a single closing word.'
+          },
+          {
+            id: 'br-2', type: 'english', typeLabel: 'English Poetry', title: 'The Chair by the Window', postmark: 'LETTER NO. 21 · BROKEN ROOM',
+            excerpt: 'I still set two cups down before I remember the house is quiet...',
+            primaryText: 'I still pause halfway through a thought\nto tell you what happened today,\nbefore remembering that the person I knew\nonly lives in the echo of old messages.',
+            secondaryText: '',
+            reflection: 'Grief is often just love with nowhere left to land.'
+          }
+        ]
+      },
+      {
+        id: 'memory-lane', chapter: '04', name: 'Memory Lane', emotion: 'Nostalgia & Missing Someone', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBfROTjeCqASHsjUS_SeLrzx0-iVYaIvZvTOvfgjLOuNWPB-lVvmvz4OZwMHu0oJKlmUm5AczGwr16bRU2rqIV5alC7u3tQvjoLFspfeTtKqKbmEDUlkbjptGypgEu0goJ3LzhUsYgD0Os0N-fcvRk57OlnH_iZRl_ov6B-qFFQrWYWAvzwoyAsdGs0EnGmQ86M1pAVg7x4_ahfUB-0VD7zh-Iu_ngTyQBsCnfzHg2p1SbUnJFMLCIAuw',
+        description: 'Old photographs, pressed flowers, forgotten afternoons, and the ache of missing someone afar.',
+        writings: [
+          {
+            id: 'ml-1', type: 'english', typeLabel: 'English Poetry', title: 'Pressed Between Pages', postmark: 'LETTER NO. 11 · MEMORY LANE',
+            excerpt: 'Time moves forward, yet some afternoons stay tucked inside old books...',
+            primaryText: 'Time moves forward, yet some afternoons\nstay tucked like dried petals inside old books—\nuntouched by seasons, still smelling faintly\nof who we were before we grew careful.',
+            secondaryText: '',
+            reflection: 'Memories keep what the calendar takes away.'
+          },
+          {
+            id: 'ml-2', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Purani Yaadein', postmark: 'LETTER NO. 15 · MEMORY LANE',
+            excerpt: 'वक़्त ने सब बदल दिया, मगर कुछ यादें आज भी वही हैं...',
+            primaryText: 'वक़्त ने बहुत कुछ बदल दिया,\nमगर आज भी शाम ढलते ही\nतुम्हारी हँसी की गूँज\nदिल के किसी कोने में लौट आती है।',
+            secondaryText: 'Waqt ne bahut kuch badal diya, magar aaj bhi shaam dhalte hi tumhari hansi ki goonj dil ke kisi kone mein laut aati hai.',
+            reflection: 'Evening light always remembers who we miss.'
+          }
+        ]
+      },
+      {
+        id: 'midnight-thoughts', chapter: '05', name: 'Midnight Thoughts', emotion: 'Loneliness & Overthinking', image: 'https://lh3.googleusercontent.com/aida/ALJJyrASF-K5NMCo2RSx9UCfk9AXAPhnuRhJJOrUbMc7zQcn3opwLL77O8quW51yYBRkEr5zkLujPX34R0UFPHsKaMmRYavniAbhHGHY7-LoLtddrBc2QqaSNC98nOu_ixHvMHnxs1FO55N3cMinl7BheSj285XP-194uUiei7BBfIj_6QY-sOVwMEEu78ujs0oJGHH7BN2EAAVq_pr0-mTgJ1xnOrDVGOhUAAeGroqmfnED7N5KQWHCE8shMK2JjRgUats',
+        description: 'A serene night sky for quiet struggles, 2 AM overthinking, loneliness, and searching for calm.',
+        writings: [
+          {
+            id: 'mt-1', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Raat Ke Do Baje', postmark: 'LETTER NO. 24 · MIDNIGHT THOUGHTS',
+            excerpt: 'दिन भर की भीड़ में जो सवाल छुपे रहते हैं, रात को...',
+            primaryText: 'दिन भर की भीड़ में जो सवाल छुपे रहते हैं,\nरात की ख़ामोशी में वही सबसे ज़्यादा शोर करते हैं,\nऔर चाँद चुपचाप बैठकर\nहमारी अनकही कहानियाँ सुनता रहता है।',
+            secondaryText: 'Din bhar ki bheed mein jo sawaal chhupe rehte hain, raat ki khamoshi mein wahi sabse zyada shor karte hain.',
+            reflection: 'You are never truly alone under the same night sky.'
+          },
+          {
+            id: 'mt-2', type: 'english', typeLabel: 'English Poetry', title: 'Insomnia’s Notebook', postmark: 'LETTER NO. 29 · MIDNIGHT THOUGHTS',
+            excerpt: 'At 2 AM, the mind replays every word we wish we had said differently...',
+            primaryText: 'At 2 AM, the ceiling becomes a cinema\nof every word we swallowed and every road we feared.\nBreathe softly—tomorrow does not ask you\nto solve your whole life before sunrise.',
+            secondaryText: '',
+            reflection: 'A gentle reminder for restless nights.'
+          }
+        ]
+      },
+      {
+        id: 'healing-garden', chapter: '06', name: 'Healing Garden', emotion: 'Self-Love & Growth', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAp2-_k26xBv7Lowj1T1dN5-hYW76Kz0ZzxwzKmvjuB4cz_Zep13iBMQozOBWZriQZyKQgg1ZySG0l5OiPWdZRbQCueqqMIUuIXYbw49KxU7lDXtH3SQg3XM05Isfky4Oo_oz1mMMJ4XypIVx-Tm9oYBulsV7Dm9QP_zmYzhdjapBb-7OBkU7qzutM4G5-95raBfSRsNoGIcwJXsmoYfm9_lwq1Q4t2N6ZPWZJn8_e4ATGIoSi42ss05Ri5YYQ',
+        description: 'A peaceful botanical sanctuary for self-discovery, forgiveness, inner peace, and growing whole again.',
+        writings: [
+          {
+            id: 'hg-1', type: 'english', typeLabel: 'English Poetry', title: 'Growing Gently', postmark: 'LETTER NO. 31 · HEALING GARDEN',
+            excerpt: 'Healing is not erasing the scar; it is learning to bloom beside it...',
+            primaryText: 'Healing is not erasing the winter you survived;\nit is noticing the first green shoot\npushing quietly through cold soil,\nproof that your heart still knows how to begin again.',
+            secondaryText: '',
+            reflection: 'Take your time. Even gardens rest before they bloom.'
+          },
+          {
+            id: 'hg-2', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Khud Se Mulaqat', postmark: 'LETTER NO. 33 · HEALING GARDEN',
+            excerpt: 'सबको समझते-समझते, आज थोड़ा वक़्त खुद के नाम किया है...',
+            primaryText: 'सबको संभालते-संभालते थक गए थे हम,\nआज थोड़ा वक़्त खुद के नाम किया है,\nजो टूटा था भीतर, उसे प्यार से समेटा है।',
+            secondaryText: 'Sabko sambhalte-sambhalte thak gaye the hum, aaj thoda waqt khud ke naam kiya hai.',
+            reflection: 'Returning to yourself is the sweetest homecoming.'
+          }
+        ]
+      },
+      {
+        id: 'brave-hearts', chapter: '07', name: 'Brave Hearts', emotion: 'Patriotism & Courage', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBPMjAYdD1nEU255EXcd8v4lQCNdVuAZxLfUl42dDCCD31kenot4_nZRLytgZ9QLzzJSe03ReVRVUFIGU9fz5qO4LNu__pPn_0vzu5_2clFTNpa2rCKhnGah3DKGeEeoNtjg5Brwi4IsaZX8aLLSK1-9s_DmWTt4W07DrwwF-7YuIz6ut-sX8QlDG8jcgfozZ0B42Cwz7ktgzxMunc6aGT8HbyH4j7sThG0uMaO9WPoUqwbDPPceRFk0g0',
+        description: 'A proud horizon honoring patriotism, quiet sacrifice, resilience, and the courage to stand tall.',
+        writings: [
+          {
+            id: 'bh-1', type: 'hindi', typeLabel: 'Hindi Shayari', title: 'Mitti Ki Khushboo', postmark: 'LETTER NO. 40 · BRAVE HEARTS',
+            excerpt: 'सरहद पर जो जागते हैं, उन्हीं की बदौलत हर घर में चैन की सुबह...',
+            primaryText: 'सरहद पर जो जागते हैं आँखों में वतन लिए,\nउन्हीं के हौसलों से हमारे आँगन में अमन की सुबह होती है,\nनमन है उन कदमों को जो तिरंगे की शान में अडिग रहते हैं।',
+            secondaryText: 'Sarhad par jo jaagte hain aankhon mein watan liye, unhi ke hauslon se hamare aangan mein aman ki subah hoti hai.',
+            reflection: 'Honoring silent courage and devotion to the nation.'
+          },
+          {
+            id: 'bh-2', type: 'english', typeLabel: 'English Poetry', title: 'Before the Dawn', postmark: 'LETTER NO. 42 · BRAVE HEARTS',
+            excerpt: 'Courage is not the absence of fear, but the promise to keep standing...',
+            primaryText: 'Courage is not the absence of fear in the dark,\nbut the quiet promise to stand watch until dawn,\ncarrying a nation’s hope on steady shoulders.',
+            secondaryText: '',
+            reflection: 'For every heart that chooses duty and bravery.'
+          }
+        ]
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let activeWorldId = params.get('world') || 'blush-garden';
+
+    const modal = document.getElementById('letter-modal');
+
+    function renderChapter() {
+      const world = WORLDS.find((w) => w.id === activeWorldId) || WORLDS[0];
+      document.getElementById('chapter-badge').textContent = `CHAPTER ${world.chapter} · ${world.emotion.toUpperCase()}`;
+      document.getElementById('chapter-image').src = world.image;
+      document.getElementById('chapter-image').alt = `${world.name} — ${world.emotion}`;
+      document.getElementById('chapter-title').textContent = world.name;
+      document.getElementById('chapter-desc').textContent = world.description;
+      document.getElementById('chapter-count').textContent = `${world.writings.length} ${world.writings.length === 1 ? 'LETTER' : 'LETTERS & SHAYARIS'}`;
+
+      document.getElementById('chapter-pills').innerHTML = WORLDS.map((w) => {
+        const selected = w.id === world.id;
+        return `
+          <button
+            type="button"
+            data-world-id="${w.id}"
+            class="chapter-pill px-gutter-md py-1.5 rounded-full transition-colors duration-state-change ${
+              selected
+                ? 'bg-light-primary text-light-on-primary shadow-sm'
+                : 'bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high'
+            }"
+          >
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">${w.chapter} ${w.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.chapter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeWorldId = btn.dataset.worldId;
+          renderChapter();
+        });
+      });
+
+      document.getElementById('chapter-writings').innerHTML = world.writings.map((item) => `
+        <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">${item.typeLabel.toUpperCase()}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${item.postmark.split('·')[0].trim()}</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">${item.title}</h3>
+            <p class="${item.type === 'hindi' ? 'font-hindi' : 'font-body'} text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">${item.excerpt}</p>
+          </div>
+          <button
+            type="button"
+            data-writing-id="${item.id}"
+            class="unseal-btn shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">Unseal letter</span>
+          </button>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.unseal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = world.writings.find((x) => x.id === btn.dataset.writingId);
+          if (item) openLetterModal(world, item);
+        });
+      });
+    }
+
+    function openLetterModal(world, writing) {
+      document.getElementById('modal-letter-meta').textContent = `${world.name.toUpperCase()} · ${writing.typeLabel.toUpperCase()}`;
+      document.getElementById('modal-letter-title').textContent = writing.title;
+      const mp = document.getElementById('modal-verse-primary');
+      mp.textContent = writing.primaryText;
+      mp.className = `${writing.type === 'hindi' ? 'font-hindi' : 'font-headline'} text-title-lg text-light-on-surface leading-relaxed whitespace-pre-line`;
+      const ms = document.getElementById('modal-verse-secondary');
+      if (writing.secondaryText) { ms.textContent = writing.secondaryText; ms.hidden = false; } else { ms.hidden = true; }
+      document.getElementById('modal-reflection').textContent = writing.reflection;
+      document.getElementById('modal-postmark').textContent = writing.postmark;
+      modal.showModal();
+    }
+
+    function openRandomLetter() {
+      const allEntries = WORLDS.flatMap((w) => w.writings.map((item) => ({ world: w, writing: item })));
+      const pick = allEntries[Math.floor(Math.random() * allEntries.length)];
+      openLetterModal(pick.world, pick.writing);
+    }
+
+    document.getElementById('hero-surprise-btn').addEventListener('click', openRandomLetter);
+    document.getElementById('modal-another-btn').addEventListener('click', openRandomLetter);
+    document.getElementById('modal-close-btn').addEventListener('click', () => modal.close());
+    document.getElementById('modal-fold-btn').addEventListener('click', () => modal.close());
+
+    renderChapter();
+  </script>
+
+
+</body></html>
