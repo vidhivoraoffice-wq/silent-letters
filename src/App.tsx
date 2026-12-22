@@ -49,7 +49,7 @@ function loadSealedNotes(): SealedNote[] {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageView>(() => {
     const path = window.location.pathname;
-    if (path.startsWith('/writing/')) return 'home'; // or archive, modal opens
+    if (path.startsWith('/writing/')) return 'home';
     if (path === '/worlds') return 'worlds';
     if (path.startsWith('/world/')) return 'sanctuary';
     if (path === '/archive') return 'archive';
@@ -85,7 +85,6 @@ export default function App() {
     loadSealedNotes()
   );
 
-  // Sync localStorage
   useEffect(() => {
     try {
       window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
@@ -102,7 +101,6 @@ export default function App() {
     }
   }, [sealedNotes]);
 
-  // Handle browser popstate / back button
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
@@ -138,9 +136,9 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // SEO & AEO Dynamic Meta Management
+  // Comprehensive SEO, AEO & Structured Data (JSON-LD) Management
   useEffect(() => {
-    const defaultTitle = 'Silent Letters – Botanical Poetry & Shayari Sanctuary';
+    const defaultTitle = 'Silent Letters – Botanical Poetry & Hindi Shayari Sanctuary';
     const defaultDesc =
       'Step into seven emotional worlds of English poetry, Hindi shayaris, and handwritten letters. Where emotions become stories and silence finds its voice.';
     const baseUrl = 'https://silent-letters.vercel.app';
@@ -148,13 +146,25 @@ export default function App() {
     let title = defaultTitle;
     let description = defaultDesc;
     let canonical = baseUrl + '/';
-    let jsonLdData: any = null;
+    let schemaList: any[] = [];
+
+    // Organization Schema (Off-Page SEO & Rich Results)
+    const organizationSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Silent Letters',
+      url: baseUrl,
+      logo: `${baseUrl}/src/assets/images/hero_portal_sky_1797833834344.jpg`,
+      description: defaultDesc,
+    };
+    schemaList.push(organizationSchema);
 
     if (modalEntry) {
       title = modalEntry.writing.seoTitle;
       description = modalEntry.writing.metaDescription;
       canonical = `${baseUrl}/writing/${modalEntry.writing.urlSlug}`;
-      jsonLdData = {
+
+      const poemSchema = {
         '@context': 'https://schema.org',
         '@type': 'Poem',
         name: modalEntry.writing.title,
@@ -171,17 +181,63 @@ export default function App() {
           name: modalEntry.world.name,
         },
       };
+
+      const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: modalEntry.world.name,
+            item: `${baseUrl}/world/${modalEntry.world.urlSlug}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: modalEntry.writing.title,
+            item: canonical,
+          },
+        ],
+      };
+      schemaList.push(poemSchema, breadcrumbSchema);
     } else if (currentPage === 'home') {
       title = 'Silent Letters – Botanical Poetry & Hindi Shayari Sanctuary';
       description = defaultDesc;
       canonical = baseUrl + '/';
-      jsonLdData = {
+
+      const websiteSchema = {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'Silent Letters',
         url: baseUrl,
         description: defaultDesc,
       };
+
+      const faqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is Silent Letters?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Silent Letters is an emotional poetry universe featuring English poetry, Hindi shayaris, and handwritten letters across seven thematic worlds.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How can I find poetry for a specific mood?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You can select any emotional realm from the homepage or use the Unspoken Mailbox to draw a surprise letter tailored to your feelings tonight.',
+            },
+          },
+        ],
+      };
+      schemaList.push(websiteSchema, faqSchema);
     } else if (currentPage === 'worlds') {
       title = 'Emotional Worlds – Seven Chapters of the Human Heart | Silent Letters';
       description =
@@ -238,18 +294,14 @@ export default function App() {
     }
     canonicalEl.setAttribute('href', canonical);
 
-    // Update JSON-LD script
+    // Update JSON-LD script(s)
     let jsonLdEl = document.querySelector('script[type="application/ld+json"]');
-    if (jsonLdData) {
-      if (!jsonLdEl) {
-        jsonLdEl = document.createElement('script');
-        jsonLdEl.setAttribute('type', 'application/ld+json');
-        document.head.appendChild(jsonLdEl);
-      }
-      jsonLdEl.textContent = JSON.stringify(jsonLdData);
-    } else if (jsonLdEl) {
-      jsonLdEl.remove();
+    if (!jsonLdEl) {
+      jsonLdEl = document.createElement('script');
+      jsonLdEl.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(jsonLdEl);
     }
+    jsonLdEl.textContent = JSON.stringify(schemaList);
   }, [currentPage, activeWorldId, modalEntry]);
 
   const navigate = (page: PageView) => {
