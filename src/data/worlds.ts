@@ -6,7 +6,7 @@ export interface Writing {
   id: string;
   urlSlug: string;
   type: WritingType;
-  typeLabel: 'Hindi Shayari' | 'English Poetry';
+  typeLabel: 'Hindi Shayari' | 'English Poetry' | 'Motivational Poetry' | 'Reflective Poetry';
   title: string;
   author: string;
   postmark: string;
@@ -356,6 +356,28 @@ export const WORLDS: EmotionalWorld[] = [
         publicationDate: '2026-03-01',
         relatedPoemIds: ['mt-1', 'br-2', 'hg-1'],
       },
+      {
+        id: 'vv-2',
+        urlSlug: 'sukoon-ki-talaash',
+        type: 'hindi',
+        typeLabel: 'Reflective Poetry',
+        title: 'Sukoon Ki Talaash',
+        author: 'Vidhi Vora',
+        postmark: 'LETTER NO. 51 · MIDNIGHT THOUGHTS',
+        excerpt: 'Subh uthkr nikle h, izaat kamane chale h...',
+        primaryText:
+          'Subh uthkr nikle h, izaat kamane chale h\nIss doodti race mein, sukkon dhundne nikle h\nChlte chlte pohcheek kinare\nIss lehri ki tace mein pathar bankr khade h',
+        secondaryText: '',
+        reflection:
+          'Original reflective verses by Vidhi Vora on the quiet search for peace amidst the daily race of life.',
+        primaryKeyword: 'sukoon ki talaash vidhi vora poetry',
+        secondaryKeywords: ['vidhi vora midnight thoughts', 'sukoon ki talaash'],
+        seoTitle: 'Sukoon Ki Talaash – Reflective Poetry by Vidhi Vora | Silent Letters',
+        metaDescription:
+          'Read "Sukoon Ki Talaash", a reflective original poem by Vidhi Vora exploring the daily race of life in Midnight Thoughts at Silent Letters.',
+        publicationDate: '2026-03-02',
+        relatedPoemIds: ['mt-1', 'mt-2', 'vv-1'],
+      },
     ],
   },
   {
@@ -412,6 +434,28 @@ export const WORLDS: EmotionalWorld[] = [
           'Read Khud Se Mulaqat, a tender Hindi shayari about self-discovery and inner renewal in Healing Garden at Silent Letters.',
         publicationDate: '2026-03-01',
         relatedPoemIds: ['hg-1', 'mt-1', 'bh-1'],
+      },
+      {
+        id: 'vv-1',
+        urlSlug: 'ab-naya-daur-aayega',
+        type: 'hindi',
+        typeLabel: 'Motivational Poetry',
+        title: 'अब नया दौर आएगा',
+        author: 'Vidhi Vora',
+        postmark: 'LETTER NO. 50 · HEALING GARDEN',
+        excerpt: 'अब नया दौर आएगा, नए पन्ने पलटेंगे...',
+        primaryText:
+          'अब नया दौर आएगा, नए पन्ने पलटेंगे।\nहम भी करके दिखाएंगे, फिर तुमसे आकर कहेंगे।..\n\nKi dekho, jo khwaab kabhi adhure the,\nAaj woh bhi poore hue,\nJin raahon pe chalne se darte the,\nAaj woh raaste bhi apne hue.\n\nWaqt lagega, par badlenge hum,\nHar mushkil se ladenge hum,\nAaj khamosh hain toh kya hua,\nKal apni kahaani khud likhenge hum.\n\nAur jab woh din aayega,\nJab har khwaab haqeeqat ban jaayega,\nHum muskura kar bas itna kahenge,\n“Yaad hai? Ek waqt tha jab hum bhi sirf socha karte the…”',
+        secondaryText: '',
+        reflection:
+          'Original motivational poetry by Vidhi Vora on turning unfulfilled dreams and silent efforts into reality.',
+        primaryKeyword: 'motivational poetry hindi vidhi vora',
+        secondaryKeywords: ['ab naya daur aayega', 'vidhi vora poems'],
+        seoTitle: 'अब नया दौर आएगा – Motivational Poetry by Vidhi Vora | Silent Letters',
+        metaDescription:
+          'Read "अब नया दौर आएगा", an inspiring original poem by Vidhi Vora about new beginnings and turning dreams into reality in Healing Garden at Silent Letters.',
+        publicationDate: '2026-03-02',
+        relatedPoemIds: ['hg-1', 'hg-2', 'vv-2'],
       },
     ],
   },
