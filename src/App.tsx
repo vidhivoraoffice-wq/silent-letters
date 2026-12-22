@@ -9,6 +9,7 @@ import {
   EmotionalWorld,
   PageView,
   SealedNote,
+  WORLDS,
   Writing,
 } from './data/worlds';
 import { Header } from './components/Header';
@@ -46,22 +47,50 @@ function loadSealedNotes(): SealedNote[] {
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageView>('home');
-  const [activeWorldId, setActiveWorldId] = useState<string>('blush-garden');
+  const [currentPage, setCurrentPage] = useState<PageView>(() => {
+    const path = window.location.pathname;
+    if (path.startsWith('/writing/')) return 'home'; // or archive, modal opens
+    if (path === '/worlds') return 'worlds';
+    if (path.startsWith('/world/')) return 'sanctuary';
+    if (path === '/archive') return 'archive';
+    if (path === '/mailbox') return 'mailbox';
+    return 'home';
+  });
+
+  const [activeWorldId, setActiveWorldId] = useState<string>(() => {
+    const path = window.location.pathname;
+    if (path.startsWith('/world/')) {
+      const slug = path.replace('/world/', '');
+      const found = WORLDS.find((w) => w.urlSlug === slug);
+      if (found) return found.id;
+    }
+    return 'blush-garden';
+  });
+
   const [modalEntry, setModalEntry] = useState<{
     world: EmotionalWorld;
     writing: Writing;
-  } | null>(null);
+  } | null>(() => {
+    const path = window.location.pathname;
+    if (path.startsWith('/writing/')) {
+      const slug = path.replace('/writing/', '');
+      const found = ALL_ENTRIES.find((e) => e.writing.urlSlug === slug);
+      if (found) return found;
+    }
+    return null;
+  });
+
   const [savedIds, setSavedIds] = useState<string[]>(() => loadSavedIds());
   const [sealedNotes, setSealedNotes] = useState<SealedNote[]>(() =>
     loadSealedNotes()
   );
 
+  // Sync localStorage
   useEffect(() => {
     try {
       window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
     } catch {
-      // Ignore storage quota issues
+      // ignore
     }
   }, [savedIds]);
 
@@ -69,23 +98,198 @@ export default function App() {
     try {
       window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(sealedNotes));
     } catch {
-      // Ignore storage quota issues
+      // ignore
     }
   }, [sealedNotes]);
 
+  // Handle browser popstate / back button
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname;
+      if (path === '/' || path === '') {
+        setCurrentPage('home');
+        setModalEntry(null);
+      } else if (path === '/worlds') {
+        setCurrentPage('worlds');
+        setModalEntry(null);
+      } else if (path === '/archive') {
+        setCurrentPage('archive');
+        setModalEntry(null);
+      } else if (path === '/mailbox') {
+        setCurrentPage('mailbox');
+        setModalEntry(null);
+      } else if (path.startsWith('/world/')) {
+        const slug = path.replace('/world/', '');
+        const found = WORLDS.find((w) => w.urlSlug === slug);
+        if (found) {
+          setActiveWorldId(found.id);
+          setCurrentPage('sanctuary');
+        }
+        setModalEntry(null);
+      } else if (path.startsWith('/writing/')) {
+        const slug = path.replace('/writing/', '');
+        const found = ALL_ENTRIES.find((e) => e.writing.urlSlug === slug);
+        if (found) {
+          setModalEntry(found);
+        }
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // SEO & AEO Dynamic Meta Management
+  useEffect(() => {
+    const defaultTitle = 'Silent Letters – Botanical Poetry & Shayari Sanctuary';
+    const defaultDesc =
+      'Step into seven emotional worlds of English poetry, Hindi shayaris, and handwritten letters. Where emotions become stories and silence finds its voice.';
+    const baseUrl = 'https://silent-letters.vercel.app';
+
+    let title = defaultTitle;
+    let description = defaultDesc;
+    let canonical = baseUrl + '/';
+    let jsonLdData: any = null;
+
+    if (modalEntry) {
+      title = modalEntry.writing.seoTitle;
+      description = modalEntry.writing.metaDescription;
+      canonical = `${baseUrl}/writing/${modalEntry.writing.urlSlug}`;
+      jsonLdData = {
+        '@context': 'https://schema.org',
+        '@type': 'Poem',
+        name: modalEntry.writing.title,
+        author: {
+          '@type': 'Person',
+          name: modalEntry.writing.author,
+        },
+        inLanguage: modalEntry.writing.type === 'hindi' ? 'hi' : 'en',
+        datePublished: modalEntry.writing.publicationDate,
+        text: modalEntry.writing.primaryText,
+        description: modalEntry.writing.metaDescription,
+        isPartOf: {
+          '@type': 'CreativeWorkSeries',
+          name: modalEntry.world.name,
+        },
+      };
+    } else if (currentPage === 'home') {
+      title = 'Silent Letters – Botanical Poetry & Hindi Shayari Sanctuary';
+      description = defaultDesc;
+      canonical = baseUrl + '/';
+      jsonLdData = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Silent Letters',
+        url: baseUrl,
+        description: defaultDesc,
+      };
+    } else if (currentPage === 'worlds') {
+      title = 'Emotional Worlds – Seven Chapters of the Human Heart | Silent Letters';
+      description =
+        'Explore seven living worlds of poetry and shayari: Blush Garden, Sunshine Corner, Broken Room, Memory Lane, Midnight Thoughts, Healing Garden, and Brave Hearts.';
+      canonical = `${baseUrl}/worlds`;
+    } else if (currentPage === 'sanctuary') {
+      const world = WORLDS.find((w) => w.id === activeWorldId) || WORLDS[0];
+      title = `${world.name} – ${world.emotion} Poetry & Shayari | Silent Letters`;
+      description = world.description;
+      canonical = `${baseUrl}/world/${world.urlSlug}`;
+    } else if (currentPage === 'archive') {
+      title = 'Literary Archive – All Poems & Hindi Shayaris | Silent Letters';
+      description =
+        'Browse every handwritten-style letter, English poem, and Hindi shayari across all seven emotional worlds of Silent Letters.';
+      canonical = `${baseUrl}/archive`;
+    } else if (currentPage === 'mailbox') {
+      title = 'The Unspoken Mailbox – Random Poetry & Personal Diary | Silent Letters';
+      description =
+        'Draw a surprise letter, pick a mood for your feeling tonight, and fold your own unspoken notes into your private browser mailbox.';
+      canonical = `${baseUrl}/mailbox`;
+    }
+
+    document.title = title;
+
+    let metaDescEl = document.querySelector('meta[name="description"]');
+    if (!metaDescEl) {
+      metaDescEl = document.createElement('meta');
+      metaDescEl.setAttribute('name', 'description');
+      document.head.appendChild(metaDescEl);
+    }
+    metaDescEl.setAttribute('content', description);
+
+    let ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (!ogTitleEl) {
+      ogTitleEl = document.createElement('meta');
+      ogTitleEl.setAttribute('property', 'og:title');
+      document.head.appendChild(ogTitleEl);
+    }
+    ogTitleEl.setAttribute('content', title);
+
+    let ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (!ogDescEl) {
+      ogDescEl = document.createElement('meta');
+      ogDescEl.setAttribute('property', 'og:description');
+      document.head.appendChild(ogDescEl);
+    }
+    ogDescEl.setAttribute('content', description);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonical);
+
+    // Update JSON-LD script
+    let jsonLdEl = document.querySelector('script[type="application/ld+json"]');
+    if (jsonLdData) {
+      if (!jsonLdEl) {
+        jsonLdEl = document.createElement('script');
+        jsonLdEl.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(jsonLdEl);
+      }
+      jsonLdEl.textContent = JSON.stringify(jsonLdData);
+    } else if (jsonLdEl) {
+      jsonLdEl.remove();
+    }
+  }, [currentPage, activeWorldId, modalEntry]);
+
   const navigate = (page: PageView) => {
     setCurrentPage(page);
+    setModalEntry(null);
+    let routePath = '/';
+    if (page === 'worlds') routePath = '/worlds';
+    if (page === 'archive') routePath = '/archive';
+    if (page === 'mailbox') routePath = '/mailbox';
+    window.history.pushState({}, '', routePath);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const enterChapter = (worldId: string) => {
     setActiveWorldId(worldId);
     setCurrentPage('sanctuary');
+    setModalEntry(null);
+    const world = WORLDS.find((w) => w.id === worldId);
+    if (world) {
+      window.history.pushState({}, '', `/world/${world.urlSlug}`);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openLetter = (world: EmotionalWorld, writing: Writing) => {
     setModalEntry({ world, writing });
+    window.history.pushState({}, '', `/writing/${writing.urlSlug}`);
+  };
+
+  const closeLetter = () => {
+    setModalEntry(null);
+    let routePath = '/';
+    if (currentPage === 'worlds') routePath = '/worlds';
+    if (currentPage === 'sanctuary') {
+      const world = WORLDS.find((w) => w.id === activeWorldId);
+      routePath = world ? `/world/${world.urlSlug}` : '/worlds';
+    }
+    if (currentPage === 'archive') routePath = '/archive';
+    if (currentPage === 'mailbox') routePath = '/mailbox';
+    window.history.pushState({}, '', routePath);
   };
 
   const drawRandomLetter = () => {
@@ -96,7 +300,7 @@ export default function App() {
           )
         : ALL_ENTRIES;
     const pick = pool[Math.floor(Math.random() * pool.length)];
-    setModalEntry(pick);
+    openLetter(pick.world, pick.writing);
   };
 
   const toggleSave = (writingId: string) => {
@@ -192,7 +396,7 @@ export default function App() {
         entry={modalEntry}
         isSaved={modalEntry ? savedIds.includes(modalEntry.writing.id) : false}
         onToggleSave={toggleSave}
-        onClose={() => setModalEntry(null)}
+        onClose={closeLetter}
         onDrawAnother={drawRandomLetter}
       />
     </div>
